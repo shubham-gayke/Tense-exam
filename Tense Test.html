@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tense Test</title>
+<style>
+:root{--bg:#0b0410;--panel:#170a22;--line:#4a1a5c;--pink:#ff2bd6;--hot:#ff5fa8;--text:#fbe9fa;--dim:#b99ac4;--ok:#5dffb0;--bad:#ff5a6e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100vh;background:radial-gradient(900px 500px at 15% -10%,#3a0a4d55,transparent),radial-gradient(800px 500px at 100% 110%,#5a0a4655,transparent),var(--bg);color:var(--text);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;line-height:1.55}
+main{max-width:860px;margin:0 auto;padding:28px 18px 60px}
+h1{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:700;font-size:clamp(2.2rem,7vw,3.6rem);margin:0 0 6px;color:#fff;text-shadow:0 0 6px var(--pink),0 0 18px var(--pink),0 0 42px #ff2bd6aa;animation:flick 5s infinite}
+@keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.7}95%{opacity:1}97%{opacity:.8}}
+.sub{color:var(--dim);margin:0 0 26px}
+.card{background:linear-gradient(160deg,#1d0b2b,var(--panel));border:1px solid var(--pink);border-radius:18px;padding:24px;box-shadow:0 0 0 1px #ff2bd622,0 0 24px #ff2bd655,inset 0 0 30px #ff2bd614}
+.hidden{display:none!important}
+input[type=text]{width:100%;padding:12px 14px;margin:8px 0 16px;border-radius:10px;border:1px solid var(--line);background:#0f0518;color:var(--text);font:inherit}
+input[type=text]:focus{outline:none;border-color:var(--pink);box-shadow:0 0 12px #ff2bd699}
+label.chk{display:flex;gap:10px;align-items:center;color:var(--dim);margin-bottom:20px;cursor:pointer}
+input[type=checkbox]{accent-color:var(--pink);width:18px;height:18px}
+button{font:inherit;cursor:pointer}
+.go{background:var(--pink);color:#1a0020;border:0;border-radius:12px;padding:12px 26px;font-weight:700;box-shadow:0 0 18px #ff2bd6cc;transition:transform .15s,box-shadow .15s}
+.go:hover{transform:translateY(-2px);box-shadow:0 0 30px #ff2bd6}
+.go:disabled{opacity:.35;box-shadow:none;cursor:not-allowed;transform:none}
+.ghost{background:transparent;color:var(--hot);border:1px solid var(--hot);border-radius:12px;padding:12px 22px}
+.ghost:hover{box-shadow:0 0 16px #ff5fa899}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.bar{height:6px;background:#2a1038;border-radius:6px;overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--hot),var(--pink));box-shadow:0 0 12px var(--pink);transition:width .35s}
+.meta{display:flex;justify-content:space-between;color:var(--dim);font-size:.9rem;margin-bottom:18px}
+.sent{font-family:Georgia,serif;font-size:clamp(1.15rem,3.2vw,1.45rem);line-height:1.6;margin:0 0 22px;padding:16px 18px;border-left:3px solid var(--pink);background:#ff2bd610;border-radius:0 12px 12px 0;text-shadow:0 0 10px #ff2bd633}
+.group{margin:0 0 14px}
+.group h3{margin:0 0 8px;font-size:.95rem;font-weight:600;color:var(--hot)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}
+.opt{background:#12061c;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 8px;transition:.15s}
+.opt:hover{border-color:var(--pink);box-shadow:0 0 12px #ff2bd677}
+.opt.sel{background:#ff2bd62e;border-color:var(--pink);box-shadow:0 0 16px #ff2bd6aa,inset 0 0 10px #ff2bd644;color:#fff}
+.opt.right{border-color:var(--ok);background:#5dffb022;box-shadow:0 0 14px #5dffb088}
+.opt.wrong{border-color:var(--bad);background:#ff5a6e22;box-shadow:0 0 14px #ff5a6e88}
+.opt:disabled{cursor:default}
+.fb{min-height:1.6em;margin:12px 0;font-weight:600}
+.row{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px}
+.score{font-size:clamp(3rem,12vw,5.5rem);font-family:Georgia,serif;font-style:italic;color:#fff;text-shadow:0 0 8px var(--pink),0 0 28px var(--pink);margin:0}
+.rev{margin-top:20px;display:grid;gap:12px}
+.ri{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#12061c}
+.ri.ok{border-color:#5dffb066}.ri.no{border-color:#ff5a6e88}
+.ri p{margin:0 0 6px}
+.ri small{color:var(--dim)}
+.g{color:var(--ok)}.r{color:var(--bad)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Tense Test</h1>
+<p class="sub">Read each sentence and pick the tense of its main verb phrase.</p>
+
+<section id="start" class="card">
+  <label for="nm">Student name</label>
+  <input type="text" id="nm" placeholder="Enter your name" autocomplete="off">
+  <label class="chk"><input type="checkbox" id="inst"> Show the correct answer after each question</label>
+  <button class="go" id="begin">Start test</button>
+</section>
+
+<section id="quiz" class="card hidden">
+  <div class="bar"><i id="pb"></i></div>
+  <div class="meta"><span id="qn"></span><span id="who"></span></div>
+  <p class="sent" id="sent"></p>
+  <div id="groups"></div>
+  <div class="fb" id="fb" aria-live="polite"></div>
+  <div class="row"><button class="go" id="submit" disabled>Lock in answer</button></div>
+</section>
+
+<section id="done" class="card hidden">
+  <p class="sub" id="dn"></p>
+  <p class="score" id="sc"></p>
+  <p id="msg" class="sub"></p>
+  <div class="row" style="justify-content:flex-start"><button class="go" id="again">Take it again</button><button class="ghost" id="revbtn">Show answers</button></div>
+  <div class="rev hidden" id="rev"></div>
+</section>
+</main>
+<script>
+const Q=[
+["By the time the committee finally reaches a decision, several members will have been arguing over the same proposal for nearly six hours.","Future Perfect Continuous"],
+["Although she rarely mentions the incident, she has been carrying the consequences of that decision with her ever since she left the organization.","Present Perfect Continuous"],
+["The researchers had already collected enough evidence to challenge the theory when an unexpected discovery completely changed the direction of their investigation.","Past Perfect"],
+["Whenever the machine detects an irregularity in the system, it automatically shuts itself down before the engineers can determine what has gone wrong.","Simple Present"],
+["By this time next year, the students will have completed their training and will be working on projects that require considerably more practical experience.","Future Perfect"],
+["He was carefully reviewing the documents that had been sent to him when he suddenly realized that someone had altered several important figures.","Past Continuous"],
+["The company has introduced several innovative policies this year, but it is still struggling to convince employees that the changes will benefit them in the long run.","Present Perfect"],
+["While the audience was waiting for the speaker to arrive, the organizers had been trying to solve a technical problem that had unexpectedly affected the entire presentation system.","Past Perfect Continuous"],
+["She will probably be reconsidering her decision by the time she understands how significantly the circumstances have changed.","Future Continuous"],
+["For several months before the final examination began, the students had been studying material that they had never encountered during their regular classes.","Past Perfect Continuous"],
+["After waiting in line for nearly an hour, Maya finally bought the last two tickets for the evening concert.","Simple Past"],
+["The city council is currently reviewing three new proposals to reduce traffic congestion around the downtown schools.","Present Continuous"],
+["Unless the weather improves before noon, the tournament organizers will postpone the outdoor matches until next weekend.","Simple Future"],
+["Several local bookstores have noticed a steady rise in demand for classic mystery novels over the past few months.","Present Perfect"],
+["Liam was still packing his suitcase in a hurry when the taxi arrived outside his apartment building.","Past Continuous"],
+["By the end of this quarter, the engineering team will have tested every safety feature on the updated prototype.","Future Perfect"],
+["Every autumn, thousands of migratory birds travel along the coastal wetlands before the first frost reaches the northern lakes.","Simple Present"],
+["Before she moved to Seattle for her new job, Elena had already lived in three different countries.","Past Perfect"],
+["Since early Monday morning, technicians have been repairing the main fiber-optic cable damaged during the weekend storm.","Present Perfect Continuous"],
+["At this time tomorrow afternoon, the volunteers will be planting young oak trees along the newly cleared riverbank.","Future Continuous"],
+["Although the instructions looked complicated at first glance, the students assembled the entire solar model without any help.","Simple Past"],
+["Right now, a small group of marine biologists is tracking the movement of gray whales near the northern harbor.","Present Continuous"],
+["The hikers had been climbing the steep ridge for nearly four hours before they finally spotted the mountain shelter.","Past Perfect Continuous"],
+["As soon as the director approves the final script, the studio will announce the official release date to the public.","Simple Future"],
+["Despite several unexpected delays at the port, the supplier has delivered all the laboratory equipment ahead of schedule.","Present Perfect"],
+["Whenever the museum hosts a special exhibition on weekends, visitors usually reserve their entry passes several days in advance.","Simple Present"],
+["During the heavy thunderstorm last night, the neighborhood watch volunteers were checking on elderly residents along Oak Street.","Past Continuous"],
+["By next December, Professor Patel will have been teaching organic chemistry at this university for twenty-five years.","Future Perfect Continuous"],
+["Last Friday evening, the community theater performed a modern adaptation of the play before a completely sold-out audience.","Simple Past"],
+["After the renovation finishes in early spring, the public library will offer quiet study rooms on the third floor.","Simple Future"]
+];
+const G=[["Present",["Simple Present","Present Continuous","Present Perfect","Present Perfect Continuous"]],["Past",["Simple Past","Past Continuous","Past Perfect","Past Perfect Continuous"]],["Future",["Simple Future","Future Continuous","Future Perfect","Future Perfect Continuous"]]];
+const $=id=>document.getElementById(id);
+let i=0,pick=null,ans=[],locked=false;
+function show(id){["start","quiz","done"].forEach(s=>$(s).classList.toggle("hidden",s!==id))}
+function build(){
+  const box=$("groups");box.innerHTML="";
+  G.forEach(([n,list])=>{
+    const d=document.createElement("div");d.className="group";
+    d.innerHTML="<h3>"+n+"</h3>";
+    const o=document.createElement("div");o.className="opts";
+    list.forEach(t=>{const b=document.createElement("button");b.className="opt";b.textContent=t;b.dataset.t=t;b.onclick=()=>choose(b);o.appendChild(b)});
+    d.appendChild(o);box.appendChild(d);
+  });
+}
+function load(){
+  pick=null;locked=false;
+  $("qn").textContent="Question "+(i+1)+" of "+Q.length;
+  $("pb").style.width=(i/Q.length*100)+"%";
+  $("sent").textContent=Q[i][0];
+  $("fb").textContent="";
+  $("submit").disabled=true;
+  $("submit").textContent="Lock in answer";
+  build();
+}
+function choose(b){
+  if(locked)return;
+  document.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel"));
+  b.classList.add("sel");pick=b.dataset.t;$("submit").disabled=false;
+}
+$("begin").onclick=()=>{
+  const n=$("nm").value.trim();
+  $("who").textContent=n||"";
+  i=0;ans=[];show("quiz");load();
+};
+$("submit").onclick=()=>{
+  if(!locked){
+    locked=true;ans[i]=pick;
+    const ok=pick===Q[i][1],inst=$("inst").checked;
+    if(inst){
+      document.querySelectorAll(".opt").forEach(x=>{
+        if(x.dataset.t===Q[i][1])x.classList.add("right");
+        else if(x.dataset.t===pick)x.classList.add("wrong");
+      });
+      $("fb").innerHTML=ok?'<span class="g">Correct.</span>':'<span class="r">Not quite.</span> Answer: '+Q[i][1];
+    }
+    document.querySelectorAll(".opt").forEach(x=>x.disabled=true);
+    $("submit").textContent=i===Q.length-1?"See results":"Next question";
+    if(!inst){next()}
+  }else next();
+};
+function next(){
+  if(i===Q.length-1){finish();return}
+  i++;load();
+}
+function finish(){
+  const s=ans.filter((a,k)=>a===Q[k][1]).length;
+  const n=$("nm").value.trim();
+  $("dn").textContent=(n?n+", your":"Your")+" score";
+  $("sc").textContent=s+" / "+Q.length;
+  const p=s/Q.length;
+  $("msg").textContent=p===1?"Flawless. Every tense identified.":p>=.7?"Strong work. Check the ones you missed.":p>=.4?"Getting there. Review the answers below.":"Keep practising. Review the answers below.";
+  $("rev").innerHTML=Q.map((q,k)=>{const ok=ans[k]===q[1];return '<div class="ri '+(ok?"ok":"no")+'"><p>'+(k+1)+'. '+q[0]+'</p><small>Your answer: <b class="'+(ok?"g":"r")+'">'+ans[k]+'</b>'+(ok?"":' &nbsp; Correct: <b class="g">'+q[1]+'</b>')+'</small></div>'}).join("");
+  $("rev").classList.add("hidden");$("revbtn").textContent="Show answers";
+  show("done");
+}
+$("revbtn").onclick=()=>{const h=$("rev").classList.toggle("hidden");$("revbtn").textContent=h?"Show answers":"Hide answers"};
+$("again").onclick=()=>show("start");
+</script>
+</body>
+</html>
